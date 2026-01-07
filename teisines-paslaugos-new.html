@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jolita Zabitienė | Šeimos teisė | Skyrybos be streso</title>
+    <meta name="description" content="Šeimos teisė: skyrybos, vaikų globa, turto padalijimas. Profesionali teisinė pagalba be nereikalingo streso.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg-cream: #FBF9F7;
+            --bg-warm: #F5F0EB;
+            --text-dark: #1C1917;
+            --text-muted: #57534E;
+            --navy: #1B405D;
+            --gold: #C9A227;
+            --gold-hover: #B8922B;
+            --white: #FFFFFF;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            font-size: 18px;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        
+        /* Sticky CTA Bar */
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--navy);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            z-index: 1000;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+        }
+        
+        .sticky-cta a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: opacity 0.2s;
+        }
+        
+        .sticky-cta a:hover {
+            opacity: 0.9;
+        }
+        
+        .sticky-cta .cta-button {
+            background: var(--gold);
+            color: var(--text-dark);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s, background 0.2s;
+        }
+        
+        .sticky-cta .cta-button:hover {
+            background: var(--gold-hover);
+            transform: translateY(-2px);
+        }
+        
+        /* Navigation */
+        .nav {
+            background: var(--white);
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--navy);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            font-weight: 400;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--navy);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 80px 24px 120px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: var(--bg-warm);
+            color: var(--navy);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 56px);
+            margin-bottom: 24px;
+            color: var(--text-dark);
+        }
+        
+        .hero h1 span {
+            color: var(--navy);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--gold);
+            color: var(--text-dark);
+            padding: 18px 36px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 18px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+        
+        .hero-cta:hover {
+            background: var(--gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(201, 162, 39, 0.3);
+        }
+        
+        .hero-cta:active {
+            transform: translateY(0) scale(0.98);
+        }
+        
+        /* Pain Points Section */
+        .pain-section {
+            background: var(--white);
+            padding: 96px 24px;
+        }
+        
+        .pain-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .pain-content h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        
+        .pain-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 18px;
+            margin-bottom: 64px;
+        }
+        
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+        
+        .pain-card {
+            background: var(--bg-cream);
+            padding: 32px;
+            border-radius: 16px;
+            border-left: 4px solid var(--gold);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .pain-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+        }
+        
+        .pain-card-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--navy);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+        
+        .pain-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-family: 'Source Sans 3', sans-serif;
+            font-weight: 600;
+        }
+        
+        .pain-card p {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+        
+        /* Process Section */
+        .process-section {
+            padding: 96px 24px;
+            background: var(--bg-cream);
+        }
+        
+        .process-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .process-content h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            margin-bottom: 64px;
+        }
+        
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 48px;
+        }
+        
+        .step {
+            position: relative;
+        }
+        
+        .step-number {
+            width: 64px;
+            height: 64px;
+            background: var(--navy);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 24px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .step h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            font-family: 'Source Sans 3', sans-serif;
+            font-weight: 600;
+        }
+        
+        .step p {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+        
+        /* Services Section */
+        .services-section {
+            background: var(--navy);
+            color: var(--white);
+            padding: 96px 24px;
+        }
+        
+        .services-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .services-content h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            text-align: center;
+            margin-bottom: 64px;
+        }
+        
+        .services-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        
+        .service-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 24px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            transition: background 0.2s;
+        }
+        
+        .service-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .service-item i {
+            color: var(--gold);
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+        
+        .service-item span {
+            font-size: 17px;
+        }
+        
+        /* About Section */
+        .about-section {
+            padding: 96px 24px;
+            background: var(--white);
+        }
+        
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .about-content h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            margin-bottom: 32px;
+        }
+        
+        .about-content p {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.8;
+        }
+        
+        .about-stats {
+            display: flex;
+            justify-content: center;
+            gap: 64px;
+            margin-top: 48px;
+            flex-wrap: wrap;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--navy);
+            display: block;
+        }
+        
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 96px 24px;
+            background: var(--bg-warm);
+            text-align: center;
+        }
+        
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .cta-content h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            margin-bottom: 24px;
+        }
+        
+        .cta-content p {
+            color: var(--text-muted);
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .cta-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--gold);
+            color: var(--text-dark);
+            padding: 18px 36px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 18px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+        
+        .cta-primary:hover {
+            background: var(--gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(201, 162, 39, 0.3);
+        }
+        
+        .cta-secondary {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+        
+        .cta-secondary a {
+            color: var(--navy);
+            font-weight: 600;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 48px 24px 120px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .footer-contact {
+            margin-bottom: 24px;
+        }
+        
+        .footer-contact a {
+            color: var(--white);
+            text-decoration: none;
+            display: block;
+            margin: 8px 0;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+        
+        .footer-contact a:hover {
+            opacity: 1;
+        }
+        
+        .footer-address {
+            opacity: 0.6;
+            font-size: 14px;
+        }
+        
+        .footer-copy {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.5;
+            font-size: 14px;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero, .pain-card, .step, .service-item {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 640px) {
+            .hero {
+                padding: 48px 24px 80px;
+            }
+            
+            .pain-section, .process-section, .services-section, .about-section, .cta-section {
+                padding: 64px 24px;
+            }
+            
+            .about-stats {
+                gap: 32px;
+            }
+            
+            .sticky-cta {
+                flex-direction: column;
+                gap: 12px;
+                padding: 12px 16px;
+            }
+            
+            .footer {
+                padding-bottom: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <a href="/" class="logo">Jolita <span>Zabitienė</span></a>
+            <ul class="nav-links">
+                <li><a href="#paslaugos">Paslaugos</a></li>
+                <li><a href="#procesas">Kaip dirbu</a></li>
+                <li><a href="#apie">Apie mane</a></li>
+                <li><a href="#kontaktai">Kontaktai</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-badge">Šeimos teisė</div>
+        <h1>Skyrybos <span>be streso</span> ir nereikalingų ginčų</h1>
+        <p>Padedame šeimoms išspręsti teisinius klausimus greitai, profesionaliai ir be papildomos emocinės įtampos.</p>
+        <a href="tel:+37069829934" class="hero-cta">
+            <i data-lucide="phone" style="width: 20px; height: 20px;"></i>
+            Nemokama konsultacija
+        </a>
+    </section>
+    
+    <!-- Pain Points Section -->
+    <section class="pain-section">
+        <div class="pain-content">
+            <h2>Ar jums pažįstama?</h2>
+            <p class="pain-subtitle">Daugelis klientų kreipiasi į mane su šiais klausimais</p>
+            
+            <div class="pain-grid">
+                <div class="pain-card">
+                    <div class="pain-card-icon">
+                        <i data-lucide="help-circle" style="width: 24px; height: 24px;"></i>
+                    </div>
+                    <h3>Nežinote nuo ko pradėti?</h3>
+                    <p>Skyrybų procesas atrodo sudėtingas ir painus. Nežinote, kokius dokumentus ruošti ir kur kreiptis.</p>
+                </div>
+                
+                <div class="pain-card">
+                    <div class="pain-card-icon">
+                        <i data-lucide="users" style="width: 24px; height: 24px;"></i>
+                    </div>
+                    <h3>Nerimaujate dėl vaikų?</h3>
+                    <p>Bijote prarasti ryšį su vaikais arba nesutariate dėl gyvenamosios vietos ir bendravimo tvarkos.</p>
+                </div>
+                
+                <div class="pain-card">
+                    <div class="pain-card-icon">
+                        <i data-lucide="home" style="width: 24px; height: 24px;"></i>
+                    </div>
+                    <h3>Turto padalijimas kelia stresą?</h3>
+                    <p>Nesutariate dėl bendro turto, nekilnojamojo turto ar verslo dalies padalijimo.</p>
+                </div>
+                
+                <div class="pain-card">
+                    <div class="pain-card-icon">
+                        <i data-lucide="shield" style="width: 24px; height: 24px;"></i>
+                    </div>
+                    <h3>Jaučiatės neapsaugotas?</h3>
+                    <p>Bijote, kad kita pusė turi geresnį advokatą arba nesuprantate savo teisių.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Process Section -->
+    <section class="process-section" id="procesas">
+        <div class="process-content">
+            <h2>Kaip galiu jums padėti?</h2>
+            
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Nemokama konsultacija</h3>
+                    <p>Paskambinkite ir papasakokite savo situaciją. Įvertinsiu, kaip galiu padėti.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Aiškus veiksmų planas</h3>
+                    <p>Paruošiu strategiją ir paaiškinsiu kiekvieną žingsnį suprantama kalba.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Profesionalus atstovavimas</h3>
+                    <p>Atstovauju jūsų interesus derybose ir teisme, kol pasiekiame geriausią rezultatą.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section class="services-section" id="paslaugos">
+        <div class="services-content">
+            <h2>Teisinės paslaugos</h2>
+            
+            <div class="services-list">
+                <div class="service-item">
+                    <i data-lucide="check" style="width: 20px; height: 20px;"></i>
+                    <span>Santuokos nutraukimas bendru sutikimu</span>
+                </div>
+                <div class="service-item">
+                    <i data-lucide="check" style="width: 20px; height: 20px;"></i>
+                    <span>Skyrybos dėl sutuoktinio kaltės</span>
+                </div>
+                <div class="service-item">
+                    <i data-lucide="check" style="width: 20px; height: 20px;"></i>
+                    <span>Vaikų gyvenamosios vietos nustatymas</span>
+                </div>
+                <div class="service-item">
+                    <i data-lucide="check" style="width: 20px; height: 20px;"></i>
+                    <span>Bendravimo su vaikais tvarka</span>
+                </div>
+                <div class="service-item">
+                    <i data-lucide="check" style="width: 20px; height: 20px;"></i>
+                    <span>Išlaikymo priteisimas</span>
+                </div>
+                <div class="service-item">
+                    <i data-lucide="check" style="width: 20px; height: 20px;"></i>
+                    <span>Turto padalijimas</span>
+                </div>
+                <div class="service-item">
+                    <i data-lucide="check" style="width: 20px; height: 20px;"></i>
+                    <span>Vedybų sutarčių sudarymas</span>
+                </div>
+                <div class="service-item">
+                    <i data-lucide="check" style="width: 20px; height: 20px;"></i>
+                    <span>Tėvystės nustatymas ir nuginčijimas</span>
+                </div>
+                <div class="service-item">
+                    <i data-lucide="check" style="width: 20px; height: 20px;"></i>
+                    <span>Globos ir rūpybos klausimai</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section class="about-section" id="apie">
+        <div class="about-content">
+            <h2>Apie mane</h2>
+            <p>Esu Jolita Zabitienė - teisininkė, specializuojanti šeimos teisės srityje. Suprantu, kad skyrybos ir šeimos ginčai yra emociškai sunkūs, todėl mano tikslas - ne tik teisiškai atstovauti, bet ir padėti išlaikyti ramybę sudėtingu laikotarpiu.</p>
+            <p>Dirbu Vilniuje, tačiau konsultuoju klientus iš visos Lietuvos.</p>
+            
+            <div class="about-stats">
+                <div class="stat">
+                    <span class="stat-number">15+</span>
+                    <span class="stat-label">metų patirties</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">sėkmingų bylų</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">patenkintų klientų</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section" id="kontaktai">
+        <div class="cta-content">
+            <h2>Pasiruošę žengti pirmą žingsnį?</h2>
+            <p>Pirmoji konsultacija nemokama. Paskambinkite ir aptarsime jūsų situaciją konfidencialiai.</p>
+            
+            <div class="cta-buttons">
+                <a href="tel:+37069829934" class="cta-primary">
+                    <i data-lucide="phone" style="width: 20px; height: 20px;"></i>
+                    +370 698 29934
+                </a>
+                <p class="cta-secondary">arba rašykite: <a href="mailto:jolitazabitiene@gmail.com">jolitazabitiene@gmail.com</a></p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">Jolita Zabitienė</div>
+            <div class="footer-contact">
+                <a href="tel:+37069829934">+370 698 29934</a>
+                <a href="mailto:jolitazabitiene@gmail.com">jolitazabitiene@gmail.com</a>
+            </div>
+            <p class="footer-address">J. Jasinskio g. 7-18, 01112 Vilnius</p>
+            <p class="footer-copy">© 2025 Jolita Zabitienė. Visos teisės saugomos.</p>
+        </div>
+    </footer>
+    
+    <!-- Sticky CTA Bar -->
+    <div class="sticky-cta">
+        <a href="tel:+37069829934">
+            <i data-lucide="phone" style="width: 18px; height: 18px;"></i>
+            +370 698 29934
+        </a>
+        <a href="tel:+37069829934" class="cta-button">
+            Skambinti dabar
+        </a>
+    </div>
+    
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
